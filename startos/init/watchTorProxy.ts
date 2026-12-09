@@ -22,13 +22,17 @@ export const watchTorProxy = sdk.setupOnInit(async (effects) => {
   // binding resolves. The bridge address changes solely on Tor
   // install/uninstall/port-change, so this .const() heals on late Tor install
   // (one restart) and never restarts the server on Tor updates.
-  const socksProxy = await sdk.host
+  const socksAddress = await sdk.host
     .getBridgeAddress(effects, {
       packageId: 'tor',
       hostId: socksHostId,
       internalPort: socksPort,
     })
     .const()
+  // smp-server accepts only an IP address for its SOCKS proxy.
+  const socksProxy =
+    socksAddress &&
+    `${await sdk.getOsIp(effects)}:${new URL(`socks5://${socksAddress}`).port}`
 
   await smpServerIni.merge(
     effects,

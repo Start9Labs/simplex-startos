@@ -82,7 +82,7 @@ Three models: one per server, both INI files with a custom serializer and parser
 
 **Seeded once at install** — `create_password`, generated as a 21-character value. **The same password is written into both files**, and every later init re-reads it from the SMP config and re-asserts it into XFTP's, so the two can never drift apart.
 
-**Derived** — `socks_proxy`, written from Tor's bridge address when the Tor setting is on. **There is no fallback port**: the proxy line is written only once Tor's binding actually resolves, because a dead address here would mean traffic meant to be anonymised going somewhere else. Installing Tor later heals it with one restart.
+**Derived** — `socks_proxy`, written when the Tor setting is on as the StartOS IP and the port of Tor's bridge address; smp-server refuses a hostname there. **There is no fallback port**: the proxy line is written only once Tor's binding actually resolves, because a dead address here would mean traffic meant to be anonymised going somewhere else. Installing Tor later heals it with one restart.
 
 `store.json` holds three booleans: `enableTorProxy`, whether Tor forwarding is on, and two reattachment flags, `reattachTorOnions` (the `xftp` host) and `reattachSmpOnions` (the `main` host), each cleared once that host's unserved `.onion` addresses have moved (see Network Access and Interfaces).
 
@@ -107,7 +107,7 @@ Two interfaces, both masked, and **both carry a credential in the address itself
 
 Each advertises itself with a `smp://` or `xftp://` scheme rather than an HTTP one, and each address embeds `<fingerprint>:<password>` — which is exactly the form a SimpleX client expects to be given. **That is why both are masked**: the address is a secret, not a link to share.
 
-Both bindings are plain TCP to StartOS (`secure: { ssl: false }`): the servers terminate their own TLS, and StartOS forwards the port without inspecting it. SimpleX clients send no SNI, which a TLS binding needs to route a public domain.
+Both bindings are plain TCP to StartOS (`secure: { ssl: false }`), forwarded over TCP only: the servers terminate their own TLS, and StartOS forwards the port without inspecting it. SimpleX clients send no SNI, which a TLS binding needs to route a public domain.
 
 **A server carried over from StartOS 0.3.5** had its XFTP server on internal port 443 of the same `xftp` host. The 7.0.1:2 migration retires that port. Once Tor 0.4.9.13:1 or later is installed, init moves that version's `.onion` address onto the XFTP binding on port 5225, keeping the hostname, through Tor's `setupOnionReattachment`; until then `store.json`'s `reattachTorOnions` stays `true`. The SMP server's old port, 5223 on the `main` host, is unchanged.
 
@@ -153,7 +153,7 @@ Both servers refuse to start without their config file, and the package throws w
 
 ## Backups and Restore
 
-Five volumes are copied wholesale — everything except the four migration-only ones.
+Five volumes are copied — everything except the four migration-only ones. The only exclusion within them is any `*.unparseable-*` copy the SDK sets aside of a config file it could not parse.
 
 - **Included:** both servers' keys and fingerprints, both INI files with the shared password, the message store, and every uploaded file.
 - **This backup contains the server identities.** Anyone holding it can stand up a server that clients accept as yours.
