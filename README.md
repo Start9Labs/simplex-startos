@@ -82,7 +82,7 @@ Three models: one per server, both INI files with a custom serializer and parser
 
 **Seeded once at install** — `create_password`, generated as a 21-character value. **The same password is written into both files**, and every later init re-reads it from the SMP config and re-asserts it into XFTP's, so the two can never drift apart.
 
-**Derived** — `socks_proxy`, written from Tor's bridge address when the Tor setting is on. **There is no fallback port**: the proxy line is written only once Tor's binding actually resolves, because a dead address here would mean traffic meant to be anonymised going somewhere else. Installing Tor later heals it with one restart.
+**Derived** — `socks_proxy`, written when the Tor setting is on as the StartOS IP and the port of Tor's bridge address; smp-server refuses a hostname there. **There is no fallback port**: the proxy line is written only once Tor's binding actually resolves, because a dead address here would mean traffic meant to be anonymised going somewhere else. Installing Tor later heals it with one restart.
 
 `store.json` holds three booleans: `enableTorProxy`, whether Tor forwarding is on, and two reattachment flags, `reattachTorOnions` (the `xftp` host) and `reattachSmpOnions` (the `main` host), each cleared once that host's unserved `.onion` addresses have moved (see Network Access and Interfaces).
 
