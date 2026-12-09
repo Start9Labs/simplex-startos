@@ -8,5 +8,5 @@ export const { createBackup, restoreInit } = sdk.setupBackups(
       'xftp-configs',
       'xftp-state',
       'xftp-files',
-    ),
+    ).setOptions({ exclude: ['*.unparseable-*'] }),
 )

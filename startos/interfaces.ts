@@ -31,6 +31,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   const smpMulti = sdk.MultiHost.of(effects, 'main')
   const smpMultiOrigin = await smpMulti.bindPort(smpPort, {
     protocol: null,
+    transport: 'tcp',
     addSsl: null,
     preferredExternalPort: smpPort,
     secure: { ssl: false },
@@ -52,6 +53,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   const xftpMulti = sdk.MultiHost.of(effects, xftpHostId)
   const xftpMultiOrigin = await xftpMulti.bindPort(xftpPort, {
     protocol: null,
+    transport: 'tcp',
     addSsl: null,
     preferredExternalPort: xftpPort,
     secure: { ssl: false },
