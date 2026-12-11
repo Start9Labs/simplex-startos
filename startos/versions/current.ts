@@ -1,7 +1,7 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '7.1.0:1',
+  version: '7.1.0:2',
   releaseNotes: {
     en_US: 'Maintenance release with no user-visible changes.',
     es_ES: 'Versión de mantenimiento sin cambios visibles para el usuario.',
