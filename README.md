@@ -78,7 +78,7 @@ Three models: one per server, both INI files with a custom serializer and parser
 | `file-server.ini` | `xftp-configs` | Yes — same codec                           | Install, and every init                   |
 | `store.json`      | `smp-state`    | Yes — `FileHelper.json`                    | The Tor action, and the 7.0.1:2 migration |
 
-**Enforced** — rewritten whenever the package writes: the listen hosts and ports for both servers, message retention and expiry, TLS error logging, websockets off, the control port, inactive-client disconnection off, the XFTP file path and quota, and the web block's paths.
+**Enforced** — rewritten whenever the package writes: the listen hosts and ports for both servers, message retention and expiry, TLS error logging, websockets off, the control port, inactive-client disconnection off, the XFTP file path and quota, and the SMP web path and listener settings. The SMP web listener is disabled.
 
 **Seeded once at install** — `create_password`, generated as a 21-character value. **The same password is written into both files**, and every later init re-reads it from the SMP config and re-asserts it into XFTP's, so the two can never drift apart.
 
