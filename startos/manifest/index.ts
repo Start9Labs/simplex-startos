@@ -29,13 +29,13 @@ export const manifest = setupManifest({
   images: {
     smp: {
       source: {
-        dockerTag: 'simplexchat/smp-server:v7.1.0',
+        dockerTag: 'simplexchat/smp-server:v7.2.0',
       },
       arch: ['x86_64', 'aarch64'],
     },
     xftp: {
       source: {
-        dockerTag: 'simplexchat/xftp-server:v7.1.0',
+        dockerTag: 'simplexchat/xftp-server:v7.2.0',
       },
       arch: ['x86_64', 'aarch64'],
     },

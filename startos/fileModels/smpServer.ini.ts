@@ -1,6 +1,6 @@
 import { FileHelper, z } from '@start9labs/start-sdk'
 import { sdk } from '../sdk'
-import { smpControlPort, smpPort, smpStatePath, webPort } from '../utils'
+import { smpControlPort, smpPort, smpStatePath } from '../utils'
 import * as INI from './ini-lib'
 
 const storeLogSchema = z.looseObject({
@@ -32,7 +32,8 @@ const inactiveClientsSchema = z.looseObject({
 
 const webSchema = z.looseObject({
   static_path: z.literal(`${smpStatePath}/www`).catch(`${smpStatePath}/www`),
-  http: z.literal(webPort).catch(webPort),
+  // Wildcard listeners are reachable on the bridge without an interface.
+  http: z.undefined().catch(undefined),
   https: z.undefined().catch(undefined),
   cert: z.undefined().catch(undefined),
   key: z.undefined().catch(undefined),

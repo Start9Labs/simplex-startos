@@ -11,8 +11,6 @@ export const smpStatePath = '/var/opt/simplex'
 export const xftpFilePath = '/srv/xftp'
 export const xftpStorageQuota = '10gb'
 
-export const webPort = 8000
-
 export const smpMounts = sdk.Mounts.of()
   .mountVolume({
     volume: sdk.volumes['smp-configs'],
