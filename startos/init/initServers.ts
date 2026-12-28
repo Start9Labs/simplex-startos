@@ -24,6 +24,8 @@ export const initServers = sdk.setupOnInit(async (effects, kind) => {
           '-l',
           '--password',
           create_password,
+          '--accept-reports',
+          'off',
         ])
       },
     )
