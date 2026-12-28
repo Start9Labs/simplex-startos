@@ -80,7 +80,7 @@ Three models: one per server, both INI files with a custom serializer and parser
 
 **Enforced** — rewritten whenever the package writes: the listen hosts and ports for both servers, message retention and expiry, TLS error logging, websockets off, the control port, inactive-client disconnection off, the XFTP file path and quota, and the SMP web path and listener settings. The SMP web listener is disabled.
 
-**Seeded once at install** — `create_password`, generated as a 21-character value. **The same password is written into both files**, and every later init re-reads it from the SMP config and re-asserts it into XFTP's, so the two can never drift apart.
+**Seeded once at install** — `create_password`, generated as a 21-character value. **The same password is written into both files**, and every later init re-reads it from the SMP config and re-asserts it into XFTP's, so the two can never drift apart. `[WEB] accept_reports` is seeded `off` in `smp-server.ini`: link reports arrive through the web listener, which is disabled.
 
 **Derived** — `socks_proxy`, written when the Tor setting is on as the StartOS IP and the port of Tor's bridge address; smp-server refuses a hostname there. **There is no fallback port**: the proxy line is written only once Tor's binding actually resolves, because a dead address here would mean traffic meant to be anonymised going somewhere else. Installing Tor later heals it with one restart.
 
